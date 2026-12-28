@@ -4,7 +4,7 @@
 
 <h1 align="center">proxytap</h1>
 
-<p align="center">A rotating anonymous-proxy gateway with MITM detection. For crawlers, scrapers, and automation that need to look like many different users.</p>
+<p align="center">A local gateway for free public proxies. Drops the dead and tampered ones, rotates through the rest.</p>
 
 <p align="center">
   <a href="https://github.com/kyungw00k/proxytap/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/kyungw00k/proxytap?style=flat-square&color=58a6ff"></a>
