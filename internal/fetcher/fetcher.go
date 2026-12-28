@@ -13,9 +13,9 @@ import (
 )
 
 type Proxy struct {
-	Scheme   string // socks5, socks4, http, https
-	Address  string // ip:port
-	Source   string // list URL (for traceability)
+	Scheme  string `json:"scheme"`           // socks5, socks4, http, https
+	Address string `json:"address"`          // ip:port
+	Source  string `json:"source,omitempty"` // list URL (for traceability)
 }
 
 func (p Proxy) String() string {

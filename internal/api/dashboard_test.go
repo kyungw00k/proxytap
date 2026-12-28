@@ -6,6 +6,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/kyungw00k/proxytap/internal/fetcher"
+	"github.com/kyungw00k/proxytap/internal/mitm"
 )
 
 func TestHandleDashboard_ServesEmbeddedHTML(t *testing.T) {
@@ -36,5 +39,19 @@ func TestHandleDashboard_RejectsUnknownPath(t *testing.T) {
 	srv.handleDashboard(rec, req)
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("status = %d; want 404", rec.Code)
+	}
+}
+
+type stubVerdicts []mitm.Verdict
+
+func (s stubVerdicts) RecentVerdicts() []mitm.Verdict { return s }
+
+// The dashboard reads v.proxy.address, so the key must be lowercase.
+func TestHandleMITM_ProxyKeysMatchDashboard(t *testing.T) {
+	srv := &Server{verdicts: stubVerdicts{{Proxy: fetcher.Proxy{Scheme: "http", Address: "203.0.113.1:8080"}}}}
+	rec := httptest.NewRecorder()
+	srv.handleMITM(rec, httptest.NewRequest(http.MethodGet, "/mitm", nil))
+	if !strings.Contains(rec.Body.String(), `"address":"203.0.113.1:8080"`) {
+		t.Errorf("verdict proxy address missing: %s", rec.Body.String())
 	}
 }
