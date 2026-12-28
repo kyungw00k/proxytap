@@ -31,6 +31,10 @@ exposes a single local HTTP endpoint that clients point their `HTTP_PROXY`
 at — no code changes needed. A built-in dashboard at `http://127.0.0.1:9099/`
 surfaces pool health, recent verdicts, and source management.
 
+![proxytap dashboard: healthy upstreams and MITM verdicts](docs/dashboard.png)
+
+*Dashboard with sample data*
+
 ## Architecture
 
 ```
