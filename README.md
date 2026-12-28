@@ -57,8 +57,7 @@ control plane: 127.0.0.1:9099
 ### Install with Homebrew (macOS/Linux)
 
 ```bash
-brew tap kyungw00k/tap
-brew install proxytap
+brew install kyungw00k/tap/proxytap
 brew services start proxytap     # daemon on 127.0.0.1:8888 + 127.0.0.1:9099
 proxytapd --version              # sanity check
 ```
