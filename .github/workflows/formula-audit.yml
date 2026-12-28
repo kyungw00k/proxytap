@@ -23,7 +23,7 @@ jobs:
           repository: kyungw00k/homebrew-tap
           ref: main
           path: tap
-      - uses: Homebrew/actions/setup-homebrew@master
+      - uses: Homebrew/actions/setup-homebrew@main
       - name: link tap into Homebrew Library
         run: |
           REPO_DIR="$(brew --repository)/Library/Taps/kyungw00k"
